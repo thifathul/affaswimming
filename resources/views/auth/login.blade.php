@@ -51,11 +51,16 @@
             </x-primary-button>
         </div>
 
-        <!-- Register Link -->
+        <!-- Join Club / WhatsApp Link (Registrasi disembunyikan sementara) -->
         <div class="text-center pt-2 border-t border-white/5">
+            <p class="text-xs text-slate-400">
+                Belum punya akun? <a href="https://wa.me/6282128199210?text=Halo%20Admin,%20saya%20ingin%20bergabung%20dengan%20Affa%20Swimming%20Club." target="_blank" class="text-yellow-400 font-bold hover:text-yellow-300 transition-colors">Gabung Club &rarr;</a>
+            </p>
+            {{-- Link registrasi sementara disembunyikan:
             <p class="text-xs text-slate-400">
                 Belum punya akun? <a href="{{ route('register') }}" class="text-yellow-400 font-bold hover:text-yellow-300 transition-colors">Daftar Sekarang &rarr;</a>
             </p>
+            --}}
         </div>
     </form>
 </x-guest-layout>
