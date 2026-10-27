@@ -363,6 +363,21 @@ Route::middleware(['auth', 'role:master,admin'])->group(function () {
     
     Route::put('/admin/availabilities/{availability}', [\App\Http\Controllers\Admin\ScheduleController::class, 'updateAvailability'])->name('admin.availabilities.update');
     Route::delete('/admin/availabilities/{availability}', [\App\Http\Controllers\Admin\ScheduleController::class, 'destroyAvailability'])->name('admin.availabilities.destroy');
+
+    // E-Wallet (Shared Master & Admin)
+    Route::get('/wallets', [\App\Http\Controllers\Admin\WalletController::class, 'index'])->name('admin.wallets.index');
+    Route::get('/wallets/{user}', [\App\Http\Controllers\Admin\WalletController::class, 'show'])->name('admin.wallets.show');
+    Route::post('/wallets/{user}/transaction', [\App\Http\Controllers\Admin\WalletController::class, 'storeTransaction'])->name('admin.wallets.transaction');
+
+    // Admin Trials (Shared Master & Admin)
+    Route::resource('/admin/trials', \App\Http\Controllers\Admin\TrialController::class)->names([
+        'index' => 'admin.trials.index',
+        'create' => 'admin.trials.create',
+        'store' => 'admin.trials.store',
+        'edit' => 'admin.trials.edit',
+        'update' => 'admin.trials.update',
+        'destroy' => 'admin.trials.destroy',
+    ]);
 });
 
 
@@ -383,22 +398,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/report-cards', [\App\Http\Controllers\Admin\ReportCardController::class, 'index'])->name('admin.report-cards.index');
     Route::get('/admin/report-cards/{student}', [\App\Http\Controllers\Admin\ReportCardController::class, 'show'])->name('admin.report-cards.show');
     Route::put('/admin/report-cards/{student}/{attendance}/admin-note', [\App\Http\Controllers\Admin\ReportCardController::class, 'updateAdminNote'])->name('admin.report-cards.update-admin-note');
-
-    // Admin Trials
-    Route::resource('/admin/trials', \App\Http\Controllers\Admin\TrialController::class)->names([
-        'index' => 'admin.trials.index',
-        'create' => 'admin.trials.create',
-        'store' => 'admin.trials.store',
-        'edit' => 'admin.trials.edit',
-        'update' => 'admin.trials.update',
-        'destroy' => 'admin.trials.destroy',
-    ]);
-
-    
-    // E-Wallet
-    Route::get('/wallets', [\App\Http\Controllers\Admin\WalletController::class, 'index'])->name('admin.wallets.index');
-    Route::get('/wallets/{user}', [\App\Http\Controllers\Admin\WalletController::class, 'show'])->name('admin.wallets.show');
-    Route::post('/wallets/{user}/transaction', [\App\Http\Controllers\Admin\WalletController::class, 'storeTransaction'])->name('admin.wallets.transaction');
 });
 
 // Pelatih Dashboard Group
