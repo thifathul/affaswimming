@@ -301,6 +301,12 @@ Route::middleware(['auth', 'role:master,admin'])->group(function () {
     Route::get('/operations/recap/{trainingReport}/edit', [\App\Http\Controllers\Admin\OperationalController::class, 'editRecap'])->name('admin.operations.editRecap');
     Route::put('/operations/recap/{trainingReport}', [\App\Http\Controllers\Admin\OperationalController::class, 'updateRecap'])->name('admin.operations.updateRecap');
     Route::delete('/operations/recap/{trainingReport}', [\App\Http\Controllers\Admin\OperationalController::class, 'destroyRecap'])->name('admin.operations.destroyRecap');
+
+    // Coach Leaves (Sakit, Izin, Cuti) - Shared Master & Admin
+    Route::get('/operations/coach-leaves', [\App\Http\Controllers\Admin\CoachLeaveController::class, 'index'])->name('admin.leaves.index');
+    Route::get('/operations/coach-leaves/{coachLeave}', [\App\Http\Controllers\Admin\CoachLeaveController::class, 'show'])->name('admin.leaves.show');
+    Route::post('/operations/coach-leaves/{coachLeave}/status', [\App\Http\Controllers\Admin\CoachLeaveController::class, 'updateStatus'])->name('admin.leaves.updateStatus');
+    Route::delete('/operations/coach-leaves/{coachLeave}', [\App\Http\Controllers\Admin\CoachLeaveController::class, 'destroy'])->name('admin.leaves.destroy');
     // Shared Finance Operations (Master & Admin)
     Route::get('/finance/payments', [\App\Http\Controllers\FinanceController::class, 'payments'])->name('finance.payments.index');
     Route::get('/finance/payments/create', [\App\Http\Controllers\FinanceController::class, 'create'])->name('finance.payments.create');
@@ -436,6 +442,12 @@ Route::middleware(['auth', 'role:pelatih'])->group(function () {
     Route::get('/pelatih/trials', [\App\Http\Controllers\Pelatih\TrialController::class, 'index'])->name('pelatih.trials.index');
     Route::get('/pelatih/trials/{trial}/report', [\App\Http\Controllers\Pelatih\TrialController::class, 'edit'])->name('pelatih.trials.report');
     Route::put('/pelatih/trials/{trial}', [\App\Http\Controllers\Pelatih\TrialController::class, 'update'])->name('pelatih.trials.update');
+
+    // Pelatih Leaves (Sakit, Izin, Cuti)
+    Route::get('/pelatih/leaves', [\App\Http\Controllers\Pelatih\CoachLeaveController::class, 'index'])->name('pelatih.leaves.index');
+    Route::get('/pelatih/leaves/create', [\App\Http\Controllers\Pelatih\CoachLeaveController::class, 'create'])->name('pelatih.leaves.create');
+    Route::post('/pelatih/leaves', [\App\Http\Controllers\Pelatih\CoachLeaveController::class, 'store'])->name('pelatih.leaves.store');
+    Route::delete('/pelatih/leaves/{coachLeave}', [\App\Http\Controllers\Pelatih\CoachLeaveController::class, 'destroy'])->name('pelatih.leaves.destroy');
 });
 
 // Murid Dashboard Group

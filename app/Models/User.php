@@ -54,4 +54,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Schedule::class);
     }
+
+    public function coachLeaves()
+    {
+        return $this->hasMany(CoachLeave::class, 'user_id');
+    }
 }

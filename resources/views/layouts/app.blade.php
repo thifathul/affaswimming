@@ -276,6 +276,9 @@
                             <a href="{{ route('admin.operations.recap') }}" class="sidebar-link {{ request()->routeIs('admin.operations.recap') ? 'active' : '' }}">
                                 <i class="fa-solid fa-list-check"></i> Rekap Kehadiran
                             </a>
+                            <a href="{{ route('admin.leaves.index') }}" class="sidebar-link {{ request()->routeIs('admin.leaves.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-notes-medical"></i> Izin & Cuti Pelatih
+                            </a>
                             <a href="{{ route('master.schedule-deletions.index') }}" class="sidebar-link {{ request()->routeIs('master.schedule-deletions.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-calendar-xmark"></i> Hapus Jadwal (Req)
                             </a>
@@ -343,6 +346,9 @@
                             <a href="{{ route('admin.operations.approvals') }}" class="sidebar-link {{ request()->routeIs('admin.operations.approvals') || request()->routeIs('admin.operations.updateApproval') ? 'active' : '' }}">
                                 <i class="fa-solid fa-calendar-check"></i> Approval Reschedule
                             </a>
+                            <a href="{{ route('admin.leaves.index') }}" class="sidebar-link {{ request()->routeIs('admin.leaves.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-notes-medical"></i> Izin & Cuti Pelatih
+                            </a>
                             <a href="{{ route('admin.report-cards.index') }}" class="sidebar-link {{ request()->routeIs('admin.report-cards*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-clipboard-list"></i> Manajemen Raport
                             </a>
@@ -388,6 +394,9 @@
                             </a>
                             <a href="{{ route('pelatih.requests.index') }}" class="sidebar-link {{ request()->routeIs('pelatih.requests.index') ? 'active' : '' }}">
                                 <i class="fa-solid fa-clock-rotate-left"></i> Status Pengajuan
+                            </a>
+                            <a href="{{ route('pelatih.leaves.index') }}" class="sidebar-link {{ request()->routeIs('pelatih.leaves.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-notes-medical"></i> Absensi Izin / Cuti
                             </a>
 
                             <a href="{{ route('pelatih.payroll.history') }}" class="sidebar-link {{ request()->routeIs('pelatih.payroll.history') ? 'active' : '' }}">
