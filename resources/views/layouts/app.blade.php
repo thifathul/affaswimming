@@ -225,7 +225,7 @@
         </style>
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen flex flex-col" x-data="{ sidebarOpen: window.innerWidth >= 768, lastWidth: window.innerWidth }" @resize.window="if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; sidebarOpen = window.innerWidth >= 768; }" @toggle-sidebar.window="sidebarOpen = !sidebarOpen">
+        <div class="min-h-screen flex flex-col" x-data="{ isDesktop: Math.min(window.innerWidth, window.screen.width) >= 768, sidebarOpen: Math.min(window.innerWidth, window.screen.width) >= 768 }" @resize.window="const nowDesktop = Math.min(window.innerWidth, window.screen.width) >= 768; if (nowDesktop !== isDesktop) { isDesktop = nowDesktop; sidebarOpen = nowDesktop; }" @toggle-sidebar.window="sidebarOpen = !sidebarOpen">
             <!-- Top Navbar (User settings dropdown, etc.) -->
             @include('layouts.navigation')
 
